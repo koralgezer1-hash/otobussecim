@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Otobüs Başkanlığı Seçimi</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 15px;
+    width: 220px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.card img {
+    width: 160px;
+    height: 160px;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+.card h2 {
+    margin: 10px 0;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    background: #ffcc00;
+    color: black;
+}
+
+button:active {
+    transform: scale(0.9);
+}
+
+#finishBtn {
+    margin-top: 30px;
+    background: #ff4d4d;
+    color: white;
+}
+
+#result {
+    margin-top: 30px;
+    font-size: 22px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚌 Otobüs Başkanlığı Seçimi</h1>
+
+<div class="container">
+
+    <div class="card">
+        <img src="ozge.jpg">
+        <h2>ÖZGE</h2>
+        <button onclick="vote(1)">OY VER</button>
+    </div>
+
+    <div class="card">
+        <img src="omer.jpg">
+        <h2>ÖMER</h2>
+        <button onclick="vote(2)">OY VER</button>
+    </div>
+
+</div>
+
+<button id="finishBtn" onclick="finish()">Oylamayı Bitir</button>
+
+<div id="result"></div>
+
+<script>
+let votes1 = 0;
+let votes2 = 0;
+let finished = false;
+
+function vote(num) {
+    if (finished) return;
+
+    if (num === 1) {
+        votes1++;
+    } else {
+        votes2++;
+    }
+
+    if (navigator.vibrate) navigator.vibrate(50);
+}
+
+function finish() {
+    finished = true;
+
+    let winner = "";
+    if (votes1 > votes2) winner = "🏆 ÖZGE KAZANDI!";
+    else if (votes2 > votes1) winner = "🏆 ÖMER KAZANDI!";
+    else winner = "🤝 BERABERE!";
+
+    document.getElementById("result").innerHTML = `
+        <p>ÖZGE: ${votes1} oy</p>
+        <p>ÖMER: ${votes2} oy</p>
+        <hr>
+        <p>${winner}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
